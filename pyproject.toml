@@ -1,0 +1,22 @@
+[project]
+name = "compactor"
+version = "0.1.0"
+description = "Rewrites small files in Iceberg tables only when queries have paid for it"
+requires-python = ">=3.11"
+dependencies = ["duckdb>=1.4", "fsspec", "numpy>=2", "pyarrow>=20", "pyiceberg[sql-sqlite]>=0.10", "typer>=0.15"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-xdist", "ruff"]
+
+[project.scripts]
+compactor = "compactor.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
